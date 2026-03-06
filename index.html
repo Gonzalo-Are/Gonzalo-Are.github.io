@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiempo para ver a mi wacha</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+background:linear-gradient(180deg,#0a0a0a,#111);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+margin:0;
+text-align:center;
+overflow:hidden;
+}
+
+h1{
+font-weight:500;
+color:#bbb;
+margin-bottom:10px;
+}
+
+#timer{
+font-size:clamp(3rem,10vw,6rem);
+font-weight:800;
+letter-spacing:2px;
+margin:20px 0;
+}
+
+#subtext{
+color:#888;
+font-size:0.9rem;
+}
+
+#message{
+display:none;
+font-size:2rem;
+margin-top:20px;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+</style>
+</head>
+
+<body>
+    
+<h1 style="color: maroon;">Dias para ver a mi novia</h1>
+
+<div id="timer">00d 00h 00m 00s</div>
+
+
+
+<div id="message">
+Agarrate wacha que voy llegando así
+</div>
+
+<script>
+
+const targetDate = new Date("2026-07-15T20:30:00-04:00").getTime()
+
+const timer = setInterval(function(){
+
+const now = new Date().getTime()
+
+const distance = targetDate - now
+
+if(distance < 0){
+
+clearInterval(timer)
+
+document.getElementById("timer").style.display="none"
+document.getElementById("subtext").style.display="none"
+document.getElementById("message").style.display="block"
+
+var end = Date.now() + 15000
+
+;(function frame(){
+confetti({particleCount:3,angle:60,spread:55,origin:{x:0}})
+confetti({particleCount:3,angle:120,spread:55,origin:{x:1}})
+if(Date.now()<end)requestAnimationFrame(frame)
+})()
+
+return
+}
+
+const days = Math.floor(distance/(1000*60*60*24))
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60))
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60))
+const seconds = Math.floor((distance%(1000*60))/1000)
+
+document.getElementById("timer").innerHTML =
+`${days}d ${hours}h ${minutes}m ${seconds}s`
+
+},1000)
+
+</script>
+
+</body>
+</html>
